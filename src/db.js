@@ -7,6 +7,8 @@ const pool = new Pool({
     database: process.env.DB_NAME,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
+    max: 5,              // stay within Supabase session-mode limit of 15
+    idleTimeoutMillis: 30000,
 });
 
 pool.on('connect', () => {
