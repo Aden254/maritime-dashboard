@@ -87,11 +87,6 @@ async function flushQueue() {
                 v.longitude, v.latitude
             ]);
 
-            await pool.query(`
-                INSERT INTO vessel_tracks (mmsi, position, speed, course, heading, timestamp)
-                VALUES ($1, ST_SetSRID(ST_MakePoint($2, $3), 4326), $4, $5, $6, NOW())
-                ON CONFLICT DO NOTHING
-            `, [v.mmsi, v.longitude, v.latitude, v.speed, v.course, v.heading]);
 
         } catch (err) {
             console.error('[AIS] DB write error:', err.message);
