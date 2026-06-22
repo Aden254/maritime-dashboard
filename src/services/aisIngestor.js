@@ -106,7 +106,7 @@ function connect() {
         console.log('[AIS] Connected to AISStream');
         ws.send(JSON.stringify({
             APIKey: process.env.AISSTREAM_API_KEY,
-            BoundingBoxes: [[[-180, -90], [180, 90]]],
+            BoundingBoxes: [[[-170, -56], [-34, 72]]],
             FilterMessageTypes: ['PositionReport', 'StandardClassBPositionReport']
         }));
     });
